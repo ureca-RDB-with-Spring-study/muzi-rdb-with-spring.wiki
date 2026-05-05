@@ -94,3 +94,50 @@ Jackson라이브러리가 @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")패턴에 
 만약 패턴은 yyyy-MM-dd인데 2026/05/05또는 2026-02-30과 같이 잘못된 패턴이나 날짜가 입력되면  
 InvalidDefinitionException과 같은 예외를 발생시킨다.
 
+
+
+```
+<input type="datetime-local" id="myDate">
+<button onclick="console.log(document.getElementById('myDate').value)">값 확인</button>
+```
+<img width="399" height="323" alt="image" src="https://github.com/user-attachments/assets/afd06b36-ae20-4f80-92ba-8d9752e8f058" />
+<img width="570" height="211" alt="image" src="https://github.com/user-attachments/assets/eeeb8256-b9d3-4282-b0c0-81731cd0a8e6" />
+
+```
+(검증)
+### 주문(Order) 생성 테스트
+POST http://localhost:8080/orders
+Content-Type: application/json
+
+{
+  "customerId": 55,
+  "orderDate": "2026-05-06T15:00",
+  "status": "PENDING",
+  "orderItems": [
+    {
+      "productId": 1,
+      "quantity": 2
+    },
+    {
+      "productId": 2,
+      "quantity": 1
+    }
+  ]
+}
+
+### 주문 응답 테스트
+GET http://localhost:8080/orders/1
+
+(결과)
+{
+  "orderId": 1,
+  "customerId": 1,
+  "orderDate": "2026-05-06T15:00:00",
+  "status": "PENDING"
+}
+Response file saved.
+> 2026-05-06T003939.200.json
+
+Response code: 200; Time: 10ms (10 ms); Content length: 81 bytes (81 B)
+```
+
