@@ -11,4 +11,4 @@ Welcome to the muzi-rdb-with-spring wiki!
 System.out.println("hello world")
 ```
 
-[Home으로 이동](#home)
+[[Home으로 이동|home]]
