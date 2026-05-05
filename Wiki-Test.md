@@ -7,6 +7,6 @@ Welcome to the muzi-rdb-with-spring wiki!
 ## h2 
 ### h3
 
-'''
+```
 System.out.println("hello world")
-'''
+```
