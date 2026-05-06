@@ -164,9 +164,9 @@ Response code: 200; Time: 10ms (10 ms); Content length: 81 bytes (81 B)
   
 
 
-# 2. Concat과 데이터의 오염
+# 2. Concat 함수와 데이터의 오염
 
-우리는 문자열을 합쳐서 출력할 때 concat() 함수를 자주 사용하곤 하는데, concat()안에 null이 들어가면 어떻게 될까?  
+우리는 문자열을 합쳐서 출력할 때 concat 함수를 자주 사용하곤 하는데, 안에 null이 들어가면 어떻게 될까?  
 sql에서 null은 '알 수 없음'으로, null이 하나라도 들어가면 결과값 역시 '알 수 없음'으로 판단하여 null을 반환한다.  
 ```
 select concat(name, ': ', description) from products;
@@ -176,7 +176,7 @@ select concat(name, ': ', description) from products;
 <img width="205" height="90" alt="image" src="https://github.com/user-attachments/assets/d9cd42b8-00ce-418a-9426-d732bd30d19c" />
 
 
-해결책으로 concat_ws를 사용할 수 있다.  
+해결책으로 concat_ws 함수를 사용할 수 있다.  
 ws는 With Separator의 약자로, 첫 번째 인자로 구분자를 받는다.
 ```
 SELECT CONCAT_WS('.', 'HELLO', 'WORLD', 'GOOD');
