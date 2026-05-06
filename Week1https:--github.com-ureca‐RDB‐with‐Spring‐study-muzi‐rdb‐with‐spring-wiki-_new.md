@@ -46,8 +46,7 @@ public class UserRequest {
 <img width="168" height="300" alt="image" src="https://github.com/user-attachments/assets/4441354c-cbb3-4036-ac11-154b630fc8c0" />
 
 
-
-만약 2026년 5월 5일 오전 10시 30분을 선택했다고 가정하자.  
+  
 이 입력을 받기 위해서는 Controller에서 파라미터를 받을 때 @DateTimeFormat를 사용해야 한다.
 ```
 @PostMapping("/order")
@@ -81,8 +80,8 @@ public String save(@ModelAttribute EventRequest request) {
     return "redirect:/success";
 }
 ```
-또한 위의 @DateTimeFormat은 일반Form 또는 URL데이터 (x-www-form-urlencoded)를 받을 때 쓰이며,  
-API형태의 서버에서 JSON으로 주고받을 때는 @JsonFormat을 대신 사용한다.
+참고로 위의 @DateTimeFormat은 일반Form 또는 URL데이터 (x-www-form-urlencoded)를 받을 때 쓰이며,  
+API형태의 서버에서 JSON으로 데이터를 주고받을 때는 @JsonFormat을 대신 사용한다.
 ```
 @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss") // 폼 데이터용
 @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")     // JSON 데이터용
