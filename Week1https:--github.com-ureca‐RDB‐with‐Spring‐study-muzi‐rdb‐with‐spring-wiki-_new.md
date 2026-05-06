@@ -112,7 +112,7 @@ Jackson라이브러리가 @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")패턴에 
 이 쪼개진 숫자들을 가지고 LocalDateTime.of(2026, 5, 5, 22, 10, 0) 메서드를 호출하여 메모리에 날짜 객체를 생성하고 DTO에 할당한다.
 응답의 경우 역시 @JsonFormat패턴에 따라 LocalDateTime값을 문자로 변환하여 JSON을 전달한다.
 
-만약 패턴은 yyyy-MM-dd인데 2026/05/05또는 2026-02-30과 같이 잘못된 패턴이나 날짜가 입력되면 InvalidDefinitionException과 같은 예외를 발생시킨다.
+만약 패턴은 yyyy-MM-dd인데 2026/05/05또는 2026-02-30과 같이 잘못된 패턴이나 날짜가 입력되면 예외를 발생시킨다.  
 
 
 
