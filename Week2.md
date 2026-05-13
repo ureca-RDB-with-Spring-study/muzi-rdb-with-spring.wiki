@@ -196,7 +196,7 @@ public void decreaseStocks(List<CartItem> cartItems) {     // 재고 차감 로�
 ```
 BatchPreparedStatementSetter 인터페이스에 있는 setValues()와 getBatchSize()를 구현햐여 batchUpdate에 넘겨주면 BatchSize단위로 쿼리를 실행할 수 있다.   
 사이즈가 너무 크면 메모리 부족/트랜잭션 락 시간 증가 등의 문제가 발생하므로 적절한 사이즈를 사용해야 한다.  
-역시 NamedParameterJdbcTemplate를 사용하면 조금도 간단하게 구현할 수 있다.
+역시 NamedParameterJdbcTemplate를 사용하면 조금 더 간단하게 구현할 수 있다.
 ```
 public void saveAll(List<OrderItem> items) {
     // 필드명과 쿼리의 :이름이 같으면 자동으로 매핑된다
