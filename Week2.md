@@ -206,3 +206,5 @@ public void saveAll(List<OrderItem> items) {
     namedParameterJdbcTemplate.batchUpdate(sql, batch);
 }
 ```
+
+_이 내용은 나중에 JPA에서도 Fetch Join과 @BatchSize로 이어진다._
