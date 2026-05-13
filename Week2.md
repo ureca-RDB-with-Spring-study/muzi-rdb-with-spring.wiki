@@ -15,7 +15,7 @@ N: 가져온 부모 각각에 대해 자식 데이터를 또 가져오는 쿼리
 부모를 10건 가져오면 자식 조회만 10번 더 → 총 11번의 SQL이 DB로 나간다.  
 핵심은 "한 방에 가능한 일을 비효율적으로 짜서 N+1번이 된다"는 점이다.  
 
-## 2. 소스코드
+## 2. 문제인식
 ```
 public class OrderDetailResponse {
     private Long orderId;
