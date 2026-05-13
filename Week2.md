@@ -145,7 +145,7 @@ for (CartItem cartItem : cartItems) {
     productRepository.decreaseStock(cartItem.getProductId(), cartItem.getQuantity());
 }
 ```
-이 때는 Id를 추출하고 다행히 데이터를 그룹화하는 과정을 직접 구현할 필요 없이 jdbcTemplate.batchUpdate를 사용하여 해결이 가능하다.  
+이 때는 다행히 id를 추출하고 데이터를 그룹화하는 과정을 직접 구현할 필요 없이 jdbcTemplate.batchUpdate를 사용하여 해결이 가능하다.  
 ```
 public OrderItem save(OrderItem orderItem) {    // 수정 전
     String sql = "insert into order_items (order_id, product_id, quantity) values (?, ?, ?)";
