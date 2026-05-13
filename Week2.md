@@ -147,7 +147,7 @@ for (CartItem cartItem : cartItems) {
 ```
 이 때는 Id를 추출하고 다행히 데이터를 그룹화하는 과정을 직접 구현할 필요 없이 jdbcTemplate.batchUpdate를 사용하여 해결이 가능하다.  
 ```
-public OrderItem save(OrderItem orderItem) {  
+public OrderItem save(OrderItem orderItem) {    // 수정 전
     String sql = "insert into order_items (order_id, product_id, quantity) values (?, ?, ?)";
     jdbcTemplate.update(sql, orderItem.getOrderId(), orderItem.getProductId(), orderItem.getQuantity());
 
@@ -155,7 +155,7 @@ public OrderItem save(OrderItem orderItem) {
 }
 ```
 ```
-public void saveAll(List<OrderItem> items) {
+public void saveAll(List<OrderItem> items) {    // 수정 후
     String sql = "INSERT INTO order_items (order_id, product_id, quantity, price) VALUES (?, ?, ?, ?)";
     
     jdbcTemplate.batchUpdate(sql, new BatchPreparedStatementSetter() {
@@ -175,11 +175,31 @@ public void saveAll(List<OrderItem> items) {
     });
 }
 ```
+```
+public void decreaseStocks(List<CartItem> cartItems) {     // 재고 차감 로직도 마찬가지로 수정
+    String sql = "UPDATE products SET stock = stock - ? WHERE product_id = ?";
+
+    jdbcTemplate.batchUpdate(sql, new BatchPreparedStatementSetter() {
+        @Override
+        public void setValues(PreparedStatement ps, int i) throws SQLException {
+            CartItem item = cartItems.get(i);
+            ps.setInt(1, item.getQuantity());
+            ps.setLong(2, item.getProductId());
+        }
+
+        @Override
+        public int getBatchSize() {
+            return cartItems.size();
+        }
+    });
+}
+```
 BatchPreparedStatementSetter 인터페이스에 있는 setValues()와 getBatchSize()를 구현햐여 batchUpdate에 넘겨주면 BatchSize단위로 쿼리를 실행할 수 있다.   
 사이즈가 너무 크면 메모리 부족/트랜잭션 락 시간 증가 등의 문제가 발생하므로 적절한 사이즈를 사용해야 한다.  
 역시 NamedParameterJdbcTemplate를 사용하면 조금도 간단하게 구현할 수 있다.
 ```
 public void saveAll(List<OrderItem> items) {
+    // 필드명과 쿼리의 :이름이 같으면 자동으로 매핑된다
     String sql = "INSERT INTO order_items (order_id, product_id) VALUES (:orderId, :productId)";
 
     SqlParameterSource[] batch = SqlParameterSourceUtils.createBatch(items);
